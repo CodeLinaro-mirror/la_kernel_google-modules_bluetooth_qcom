@@ -1488,33 +1488,12 @@ static long btpower_ioctl(struct file *file, unsigned int cmd, unsigned long arg
 	return ret;
 }
 
-static int bt_power_suspend(struct device *dev)
-{
-    struct btpower_platform_data *drvdata = dev_get_drvdata(dev);
-    enable_irq_wake(drvdata->irq);
-
-    return 0;
-}
-
-static int bt_power_resume(struct device *dev)
-{
-    struct btpower_platform_data *drvdata = dev_get_drvdata(dev);
-    disable_irq_wake(drvdata->irq);
-
-    return 0;
-}
-
-static const struct dev_pm_ops bt_power_pm_ops = {
-    SET_SYSTEM_SLEEP_PM_OPS(bt_power_suspend, bt_power_resume)
-};
-
 static struct platform_driver bt_power_driver = {
 	.probe = bt_power_probe,
 	.remove = bt_power_remove,
 	.driver = {
 		.name = "bt_power",
 		.of_match_table = bt_power_match_table,
-                .pm = &bt_power_pm_ops,
 	},
 };
 
